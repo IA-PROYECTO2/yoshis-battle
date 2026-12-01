@@ -1,0 +1,9 @@
+.venv
+__pycache__
+.pytest_cache
+vista/node_modules
+vista/dist
+informe/*.aux
+informe/*.log
+informe/*.out
+informe/*.toc
