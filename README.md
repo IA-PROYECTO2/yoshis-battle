@@ -73,7 +73,8 @@ Todas las posiciones son `[fila, columna]` (0 a 7). Cada método devuelve el est
 ## Decisiones por confirmar
 
 - Tamaño del tablero: el enunciado no lo indica; se propone 8x8 (`TAM`).
-- Qué pasa si un Yoshi no tiene movimientos legales.
+- ~~Qué pasa si un Yoshi no tiene movimientos legales.~~ Decidido: no puede pasar en 8x8. La casilla con menos saltos es una esquina (2) y el rival solo puede bloquear uno, así que siempre queda al menos un movimiento (lo comprueba `test_siempre_hay_al_menos_un_movimiento`). No se maneja el caso.
+- Empate: hay 21 puntos en juego (impar), así que no puede haber empate; `ganador` igual devuelve `"empate"` si los puntos son iguales.
 - Python: `.python-version` fija 3.12 porque PyQt6 no compila en el intérprete free-threaded (`3.14t`); `uv` lo descarga si no está.
 
 ## Reparto sugerido
