@@ -1,7 +1,7 @@
 from modelo.tablero import Estado, TAM
 from dataclasses import replace
 
-def movimientos(e: Estado, jugador: str) -> list:
+def movimientos(e: Estado, jugador: str) -> list[tuple]:
     pos = e.verde if jugador == "verde" else e.rojo
     pos_rival = e.rojo if jugador == "verde" else e.verde
     posiciones = []
