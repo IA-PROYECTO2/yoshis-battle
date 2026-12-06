@@ -16,6 +16,59 @@
 \section{Minimax y decisiones imperfectas}
 
 \section{Función de utilidad heurística}
+Para un estado no terminal \(e\), la utilidad desde la perspectiva del verde es
+\[
+U(e) = (P_v-P_r)
++ 0{,}5\sum_{m} w_m
+  \left(\frac{1}{1+d_v(m)}-\frac{1}{1+d_r(m)}\right)
++ 0{,}025(M_v-M_r).
+\]
+
+\(P_v\) y \(P_r\) son los puntos acumulados y tienen el mayor peso.
+Para cada moneda restante \(m\), \(w_m\) vale 1 o 3 y \(d_v(m)\) y
+\(d_r(m)\) son las distancias mínimas en saltos de caballo desde cada
+Yoshi. La contribución favorece al que requiere menos saltos, vale cero
+si ambos están a la misma distancia y disminuye con la lejanía. Una moneda
+especial aporta el triple que una normal a iguales distancias. Se calcula
+una tabla de \(64\times64\) con una búsqueda en anchura desde cada casilla,
+una sola vez al cargar el módulo. Las distancias ignoran la ocupación
+temporal del rival. Minimax sí usa los movimientos legales al expandir
+el árbol.
+
+\(M_v\) y \(M_r\) cuentan las jugadas legales. Si un Yoshi ocupa un
+destino del otro, ambos pierden un destino por la simetría del salto,
+de modo que la diferencia se puede calcular con el número de saltos
+del tablero vacío. Su contribución máxima en valor absoluto es \(0{,}15\).
+El marcador tiene un peso mayor que cualquier moneda individual, aunque
+varias monedas en disputa pueden compensar una diferencia corta de puntos.
+Los estados terminales usan la evaluación de victoria, derrota o empate
+de minimax.
+
+\subsection{Comparación con la diferencia de puntos}
+
+Se ejecutó \texttt{python comparar\_heuristicas.py} con las semillas 0 a
+19 y un máximo de 200 saltos por partida. Cada tablero se jugó dos veces
+por nivel, intercambiando los colores de las dos heurísticas para
+equilibrar la ventaja de iniciar. Ambos agentes usaron el mismo límite
+de profundidad, la misma poda y las mismas semillas de desempate por
+color en cada par. El porcentaje incluye las partidas inconclusas en
+el denominador.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+Nivel & Gana como verde & Gana como rojo & Derrotas & Inconclusas & Victorias \\
+\hline
+Principiante & 20/20 & 18/20 & 2 & 0 & 95{,}0\,\% \\
+Intermedio   & 17/20 & 10/20 & 12 & 1 & 67{,}5\,\% \\
+Experto      & 14/20 &  9/20 & 17 & 0 & 57{,}5\,\% \\
+\end{tabular}
+\end{center}
+
+Hubo 88 victorias en 120 partidas (\(73{,}3\,\%\)) y ningún empate.
+La mayor diferencia se observó a profundidad 2. A profundidad 6,
+ambas estrategias pueden anticipar más capturas dentro del árbol y
+la diferencia observada fue menor.
+
 
 \section{Pruebas}
 
