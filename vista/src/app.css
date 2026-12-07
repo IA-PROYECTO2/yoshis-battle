@@ -1,0 +1,61 @@
+body {
+  margin: 0;
+  background: #f5f6ef;
+  color: #202820;
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  max-width: 34rem;
+  margin: auto;
+  padding: 1.5rem;
+}
+
+button {
+  font: inherit;
+  padding: .5rem .8rem;
+}
+
+.niveles, .marcador {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+}
+
+.marcador {
+  margin-bottom: 1rem;
+  align-items: baseline;
+}
+
+.puntos-verde { color: #165c38; }
+.puntos-rojo { color: #8b2531; }
+
+.tablero {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  max-width: 24rem;
+  gap: .2rem;
+}
+
+.casilla {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid #bdc8b8;
+  border-radius: .25rem;
+  background: #e6ebe0;
+  color: #202820;
+}
+
+.casilla.verde { background: #c6e8d6; }
+.casilla.rojo { background: #f1ced0; }
+
+.casilla:enabled {
+  background: #fff0b3;
+  border-color: #896500;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid #145e92;
+  outline-offset: 2px;
+}
