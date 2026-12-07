@@ -69,7 +69,8 @@ def test_poda_da_el_mismo_valor_en_experto():
 @pytest.mark.parametrize("profundidad", [2, 3, 4, 5])
 @pytest.mark.parametrize("semilla", range(5))
 def test_poda_con_utilidad_variada(monkeypatch, semilla, profundidad):
-    # Usa una evaluación artificial para probar la poda con otra distribución de valores.
+    # Con la heurística real casi todo vale 0 y un error en la poda pasaría
+    # inadvertido. Esta utilidad da un valor distinto (y fijo) a cada estado.
     def ruido(e):
         return hash((e.verde, e.rojo, tuple(sorted(e.monedas)), e.puntos_verde, e.puntos_rojo)) % 201 - 100
     monkeypatch.setattr("modelo.minimax.utilidad", ruido)
@@ -88,8 +89,8 @@ def test_poda_con_rojo_en_la_raiz():
 
 # --- empates y partidas completas ---
 
-def test_desempata_al_azar(monkeypatch):
-    monkeypatch.setattr("modelo.minimax.utilidad", lambda e: 0)
+def test_desempata_al_azar():
+    # Ninguna moneda al alcance en 2 plies: todas las jugadas valen lo mismo.
     e = estado((0, 0), (7, 7), {(4, 4): 3})
     elegidas = {mejor_jugada(e, "principiante", random.Random(s)) for s in range(20)}
     assert elegidas == set(movimientos(e, "verde"))
