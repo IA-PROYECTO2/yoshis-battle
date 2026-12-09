@@ -30,8 +30,11 @@ export default function Tablero({ partida, onMover, bloqueado, pensando }) {
           <div
             key={color}
             className={`yoshi ${color}`}
+            aria-hidden="true"
             style={{ top: `${partida[color][0] * 12.5}%`, left: `${partida[color][1] * 12.5}%` }}
-          />
+          >
+            {color === 'verde' ? 'M' : 'T'}
+          </div>
         ))}
       </div>
       {pensando && <p role="status">La máquina está pensando…</p>}

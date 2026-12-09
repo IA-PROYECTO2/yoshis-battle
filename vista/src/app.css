@@ -89,6 +89,11 @@ button {
   border: 3px solid #fff;
   box-sizing: border-box;
   pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: bold;
   transition: top .35s, left .35s;
 }
 
