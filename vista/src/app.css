@@ -31,29 +31,69 @@ button {
 .puntos-rojo { color: #8b2531; }
 
 .tablero {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  gap: 0;
+  aspect-ratio: 1;
   max-width: 24rem;
-  gap: .2rem;
 }
 
 .casilla {
-  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
   padding: 0;
-  border: 1px solid #bdc8b8;
-  border-radius: .25rem;
-  background: #e6ebe0;
-  color: #202820;
+  border: 0;
+  border-radius: 0;
 }
 
-.casilla.verde { background: #c6e8d6; }
-.casilla.rojo { background: #f1ced0; }
+.casilla.clara { background: #e6ebe0; }
+.casilla.oscura { background: #b7c4ae; }
 
-.casilla:enabled {
+.casilla.valida {
   background: #fff0b3;
-  border-color: #896500;
+  box-shadow: inset 0 0 0 2px #896500;
   cursor: pointer;
 }
+
+.moneda {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60%;
+  height: 60%;
+  border-radius: 50%;
+  background: #f5c518;
+  border: 2px solid #b8900c;
+  color: #4a3600;
+  font-size: .8rem;
+  font-weight: bold;
+}
+
+.moneda-3 {
+  width: 80%;
+  height: 80%;
+  background: #c98f00;
+  border-color: #6b4b00;
+  color: #fff;
+}
+
+.yoshi {
+  position: absolute;
+  width: 12.5%;
+  height: 12.5%;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-sizing: border-box;
+  pointer-events: none;
+  transition: top .35s, left .35s;
+}
+
+.yoshi.verde { background: #2e9e5b; }
+.yoshi.rojo { background: #d13a48; }
 
 button:focus-visible {
   outline: 2px solid #145e92;
