@@ -2,41 +2,10 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import Ganador from './components/Ganador.jsx'
 import Marcador from './components/Marcador.jsx'
 import SelectorNivel from './components/SelectorNivel.jsx'
+import Tablero from './components/Tablero.jsx'
 import './app.css'
 
 const RETARDO_MAQUINA = 250
-
-function TableroBasico({ partida, moverHumano, bloqueado }) {
-  const monedas = new Map(partida.monedas.map(({ pos, valor }) => [pos.join(','), valor]))
-  const destinos = new Set(partida.movimientos.map(pos => pos.join(',')))
-
-  return (
-    <div className="tablero" role="group" aria-label="Tablero de juego">
-      {Array.from({ length: 64 }, (_, indice) => {
-        const fila = Math.floor(indice / 8)
-        const columna = indice % 8
-        const clave = [fila, columna].join(',')
-        const jugador = partida.verde.join(',') === clave ? 'verde'
-          : partida.rojo.join(',') === clave ? 'rojo' : ''
-        const moneda = monedas.get(clave)
-        const legal = !bloqueado && destinos.has(clave)
-        const contenido = jugador ? jugador[0].toUpperCase() : moneda
-        const descripcion = jugador || (moneda ? `moneda de ${moneda} puntos` : 'vacía')
-        return (
-          <button
-            key={clave}
-            className={`casilla ${jugador}`}
-            aria-label={`Fila ${fila + 1}, columna ${columna + 1}, ${descripcion}`}
-            disabled={!legal}
-            onClick={() => moverHumano(fila, columna)}
-          >
-            {contenido}
-          </button>
-        )
-      })}
-    </div>
-  )
-}
 
 export default function App() {
   const [api, setApi] = useState(() => window.pywebview?.api)
@@ -95,10 +64,11 @@ export default function App() {
       ) : (
         <>
           <Marcador puntos={partida.puntos} turno={partida.turno} terminado={partida.terminado} />
-          <TableroBasico
+          <Tablero
             partida={partida}
-            moverHumano={(fila, columna) => solicitar('mover_humano', fila, columna)}
+            onMover={(f, c) => solicitar('mover_humano', f, c)}
             bloqueado={ocupado || turnoMaquina || partida.terminado}
+            pensando={ocupado && turnoMaquina}
           />
           {partida.terminado && (
             <Ganador ganador={partida.ganador} nuevaPartida={() => {
