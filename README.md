@@ -27,6 +27,8 @@ uv run python main.py
 
 Pruebas: `uv run pytest -q`
 
+Probado en Linux (desarrollo y producción). Falta probar en Windows.
+
 ## Estructura (MVC)
 
 Esqueleto: las clases y funciones tienen la firma acordada y cuerpo `pass`. Cada una se implementa en su issue del tablero.
