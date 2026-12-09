@@ -4,34 +4,41 @@ Proyecto 2 de Inteligencia Artificial (Univalle). Juego de dos adversarios: cada
 
 ## Preparación
 
-```
-uv sync
-cd vista && npm install
+Instala uv y Node.js 20.19+ o 22.12+. Desde la raíz del repositorio
+ejecuta estos comandos en orden. uv puede descargar Python 3.12 si
+no se encuentra instalado.
+
+```sh
+uv sync --locked
+npm --prefix vista ci
 ```
 
 ## Ejecución
 
-Desarrollo (recarga en caliente):
+Producción, desde la raíz del repositorio:
 
-```
-cd vista && npm run dev
-YOSHI_DEV=1 uv run python main.py
-```
-
-Producción:
-
-```
-cd vista && npm run build
+```sh
+npm --prefix vista run build
 uv run python main.py
 ```
 
-Pruebas: `uv run pytest -q`
+Para desarrollo, ejecuta `npm --prefix vista run dev` en una terminal.
+En otra, inicia la aplicación con `YOSHI_DEV=1 uv run python main.py`
+en Linux o con los siguientes comandos en PowerShell:
 
-Probado en Linux (desarrollo y producción). Falta probar en Windows.
+```powershell
+$env:YOSHI_DEV = '1'
+uv run python main.py
+Remove-Item Env:YOSHI_DEV
+```
+
+Ejecuta toda la suite con `uv run pytest -q`. Para repetir las partidas
+completas en los tres niveles y ver los tiempos por jugada verde, usa
+`uv run pytest -q -s pruebas/test_controller.py -k partida_completa`.
 
 ## Estructura (MVC)
 
-Esqueleto: las clases y funciones tienen la firma acordada y cuerpo `pass`. Cada una se implementa en su issue del tablero.
+Las clases y funciones del juego se organizan por responsabilidad.
 
 | Parte | Ruta | Qué va ahí |
 |---|---|---|

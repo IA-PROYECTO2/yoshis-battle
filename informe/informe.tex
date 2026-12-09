@@ -1,6 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage[utf8]{inputenc}
-\usepackage[spanish]{babel}
+\usepackage[spanish,es-nolayout]{babel}
 \usepackage{geometry}
 \title{Yoshi's battle\\Proyecto 2 -- Inteligencia Artificial}
 \author{Universidad del Valle}
@@ -10,10 +10,29 @@
 \maketitle
 
 \section{Introducción}
+Yoshi's battle enfrenta a dos jugadores en un tablero de \(8\times8\).
+Ambos se mueven con saltos de caballo. La máquina juega con el verde e
+inicia la partida. Las cuatro monedas centrales valen 3 puntos cada
+una y las nueve monedas normales valen 1. Cuando se recoge la última,
+gana quien tenga más puntos.
 
 \section{Representación del estado}
+Cada estado guarda las posiciones del verde y del rojo, las monedas
+restantes con sus valores, los dos puntajes y el turno. El generador
+coloca primero las monedas centrales y luego selecciona al azar
+casillas libres para las monedas normales y los jugadores. Un sucesor
+mueve al jugador en turno con un salto válido, retira la moneda del
+destino si existe, actualiza el puntaje y alterna el turno.
 
 \section{Minimax y decisiones imperfectas}
+El verde maximiza la utilidad y el rojo la minimiza. La búsqueda
+explora hasta profundidad 2, 4 o 6 en los niveles principiante,
+intermedio y experto, respectivamente. Al alcanzar el límite,
+evalúa los estados no terminales con la heurística. Al agotarse
+las monedas usa el resultado definitivo de la partida.
+La poda alfa-beta descarta ramas que no pueden mejorar la decisión.
+Las jugadas que recogen monedas se exploran primero para favorecer
+los cortes.
 
 \section{Función de utilidad heurística}
 Para un estado no terminal \(e\), la utilidad desde la perspectiva del verde es
@@ -44,6 +63,16 @@ varias monedas en disputa pueden compensar una diferencia corta de puntos.
 Los estados terminales usan la evaluación de victoria, derrota o empate
 de minimax.
 
+\subsection{Ejemplo}
+Supóngase que el verde está en \((1,2)\) con 10 puntos, el rojo en
+\((0,0)\) con 8 puntos y queda una moneda de 3 puntos en \((3,3)\).
+En coordenadas desde cero, las distancias del tablero vacío son 1 y 2.
+La diferencia de movilidad es \(6-2=4\) sobre el tablero vacío, o
+\(5-1=4\) al excluir al rival. Por tanto,
+\[
+U(e)=2+0{,}5(3)\left(\frac12-\frac13\right)+0{,}025(4)=2{,}35.
+\]
+
 \subsection{Comparación con la diferencia de puntos}
 
 Se ejecutó \texttt{python comparar\_heuristicas.py} con las semillas 0 a
@@ -64,14 +93,82 @@ Experto      & 14/20 &  9/20 & 17 & 0 & 57{,}5\,\% \\
 \end{tabular}
 \end{center}
 
-Hubo 88 victorias en 120 partidas (\(73{,}3\,\%\)) y ningún empate.
+Hubo 88 victorias en 120 partidas (73,3\,\%) y ningún empate.
 La mayor diferencia se observó a profundidad 2. A profundidad 6,
 ambas estrategias pueden anticipar más capturas dentro del árbol y
 la diferencia observada fue menor.
 
 
-\section{Pruebas}
+\section{Pruebas finales}
+Se ejecutaron 132 pruebas con pytest en Windows y Python 3.12.
+La suite completó una partida por nivel a través de la API, con el
+mismo tablero inicial (semilla 7) y desempate reproducible. El rojo
+eligió el salto legal que recogía más puntos en ese turno, con
+desempate aleatorio reproducible. En cada jugada se comprobaron la
+legalidad del salto, el cambio de turno, la ausencia de superposición,
+el retiro de monedas y la actualización de ambos puntajes. También
+se comprobó que el ganador corresponde al mayor puntaje final.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+Nivel & Saltos & Verde & Rojo & Media (ms) & Máx. (ms) \\
+\hline
+Principiante & 37 & 14 & 7 & 0,13 & 0,25 \\
+Intermedio   & 31 & 13 & 8 & 0,92 & 2,21 \\
+Experto      & 40 & 13 & 8 & 7,81 & 17,36 \\
+\end{tabular}
+\end{center}
+
+El verde ganó las tres partidas. Los tiempos corresponden a las
+llamadas al controlador y excluyen el retardo de la interfaz. El
+comando \texttt{uv run pytest -q -s} muestra los tiempos individuales.
+Los tiempos dependen del equipo y de las posiciones recorridas.
+
+Las mismas tres partidas se repitieron con la vista de producción
+en pywebview (Edge WebView2). Se verificaron la selección de nivel,
+el tablero inicial, los destinos habilitados, el marcador, el anuncio
+del ganador y el regreso al selector tras finalizar cada partida.
 
 \section{Conclusiones}
+Los tres niveles completaron partidas que respetaron las reglas
+verificadas. La profundidad adicional aumentó el tiempo por jugada
+en las partidas medidas. En el experimento de heurísticas, combinar
+puntaje, cercanía a monedas y movilidad produjo más victorias que
+usar únicamente la diferencia de puntos.
+
+\clearpage
+\appendix
+\section{Tiempos por jugada de la máquina}
+
+Cada columna registra la duración en milisegundos de las jugadas
+verdes de una partida. Las celdas con guion corresponden a turnos
+que no se jugaron porque la partida ya había terminado.
+
+\begin{center}
+\begin{tabular}{rrrr}
+Jugada verde & Principiante & Intermedio & Experto \\
+\hline
+1 & 0,14 & 1,09 & 6,51 \\
+2 & 0,10 & 0,45 & 5,22 \\
+3 & 0,18 & 1,64 & 5,40 \\
+4 & 0,12 & 0,69 & 9,66 \\
+5 & 0,25 & 2,21 & 3,59 \\
+6 & 0,16 & 0,71 & 3,36 \\
+7 & 0,09 & 0,43 & 5,28 \\
+8 & 0,08 & 1,24 & 8,66 \\
+9 & 0,19 & 2,04 & 8,16 \\
+10 & 0,12 & 0,91 & 4,60 \\
+11 & 0,09 & 0,42 & 6,53 \\
+12 & 0,05 & 0,23 & 4,04 \\
+13 & 0,11 & 1,25 & 17,36 \\
+14 & 0,09 & 0,62 & 13,43 \\
+15 & 0,05 & 0,69 & 10,89 \\
+16 & 0,16 & 0,10 & 5,24 \\
+17 & 0,23 & -- & 11,10 \\
+18 & 0,10 & -- & 9,64 \\
+19 & 0,07 & -- & 7,54 \\
+20 & -- & -- & 10,06 \\
+\end{tabular}
+\end{center}
 
 \end{document}
